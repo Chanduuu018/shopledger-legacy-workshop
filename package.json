@@ -6,12 +6,14 @@
   "scripts": {
     "test": "playwright test",
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit && vite build"
+    "build": "tsc --noEmit && vite build",
+    "build:sites": "npm run build -- --mode sites && node scripts/build-worker.mjs",
+    "test:worker": "node --test tests/worker.test.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
     "lucide-react": "^1.85.0",
@@ -25,5 +27,6 @@
     "@types/react-dom": "^19.3.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.0"
-  }
+  },
+  "private": true
 }
