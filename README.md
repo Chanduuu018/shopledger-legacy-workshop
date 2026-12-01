@@ -6,7 +6,7 @@ QueueCheck shows the College Admin Office queue at `/` and staff controls at `/s
 
 Open the [student board](https://queuecheck-campus.wanderingrose128.chatgpt.site) and [staff dashboard](https://queuecheck-campus.wanderingrose128.chatgpt.site/staff/). The current Site has owner-only access. Staff use Sign in with ChatGPT. QueueCheck checks the signed-in account against the server-side staff allowlist before each update. Changes persist in D1 and open student boards refresh every three seconds.
 
-For a Sites deployment, run `npm run build:sites`. Apply the SQL migrations in `worker/migrations/` to the D1 binding and configure the comma-separated `QUEUECHECK_STAFF_EMAILS` runtime secret. Use the email addresses of the ChatGPT accounts authorized to operate the queue. Grant those staff access through the Site's sharing settings if it is private. Leave the allowlist in place if publishing the student board for anonymous visitors. The Worker relies on the trusted identity headers injected by Sites. Only use the Worker with that gateway or with an equivalent gateway that replaces incoming identity headers.
+For a Sites deployment, run `npm run build:sites`. Apply the SQL migrations in `drizzle/` to the D1 binding and configure the comma-separated `QUEUECHECK_STAFF_EMAILS` runtime secret. Use the email addresses of the ChatGPT accounts authorized to operate the queue. Grant those staff access through the Site's sharing settings if it is private. Leave the allowlist in place if publishing the student board for anonymous visitors. The Worker relies on the trusted identity headers injected by Sites. Only use the Worker with that gateway or with an equivalent gateway that replaces incoming identity headers.
 
 ## Local demo
 

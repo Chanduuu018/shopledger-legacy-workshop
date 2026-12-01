@@ -20,6 +20,7 @@ await writeFile('dist/server/wrangler.json', JSON.stringify({
   name: 'queuecheck',
   main: 'index.js',
   compatibility_date: '2025-04-01',
-  d1_databases: [{ binding: 'DB', database_name: 'queuecheck', database_id: 'local-queuecheck', migrations_dir: 'migrations' }],
+  d1_databases: [{ binding: 'DB', database_name: 'queuecheck', database_id: 'local-queuecheck', migrations_dir: 'drizzle' }],
 }, null, 2) + '\n');
-await cp('worker/migrations', 'dist/server/migrations', { recursive: true });
+// The Sites publisher consumes Drizzle migrations alongside the Worker output.
+await cp('drizzle', 'dist/server/drizzle', { recursive: true });

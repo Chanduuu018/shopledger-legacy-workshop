@@ -3,7 +3,7 @@ import { DatabaseSync } from 'node:sqlite';
 
 export function createTestEnvironment() {
   const database = new DatabaseSync(':memory:');
-  database.exec(readFileSync(new URL('../worker/migrations/0001_queue.sql', import.meta.url), 'utf8'));
+  database.exec(readFileSync(new URL('../drizzle/0000_queue.sql', import.meta.url), 'utf8'));
   return {
     DB: {
       prepare(sql) {
