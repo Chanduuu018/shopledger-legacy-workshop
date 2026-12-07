@@ -23,8 +23,20 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
 }
 
 export function readStaffSession() {
-  return request<{ signedIn: boolean; staff: boolean }>('/api/staff/session');
+  return request<{ staffId: string | null; canManage: boolean }>('/api/staff/session');
 }
+function post<T>(path: string, body: object) {
+  return request<T>(path, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  });
+}
+
+export const signInStaff = (staffId: string, password: string) =>
+  post<{ staffId: string }>('/api/staff/sign-in', { staffId, password });
+export const createStaffAccount = (staffId: string, password: string) =>
+  post<{ staffId: string }>('/api/staff/accounts', { staffId, password });
+export const signOutStaff = () => post<{ staffId: null }>('/api/staff/sign-out', {});
+
 export async function readQueue(): Promise<Queue> {
   if (sitesMode) return request<Queue>('/api/queue');
   if (supabase) {
@@ -59,9 +71,7 @@ export function subscribe(update: () => void) {
 
 export async function updateQueue(change: Change): Promise<Queue> {
   if (sitesMode) {
-    return request<Queue>('/api/queue', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(change),
-    });
+    return post<Queue>('/api/queue', change);
   }
   if (supabase) {
     const {data,error} = await supabase.rpc('update_queue', {

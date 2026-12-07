@@ -8,3 +8,8 @@
 
 - Codex added Sites sign-in, a server-side staff allowlist, and a durable D1 queue. The original Supabase configuration remains available for a separate campus deployment.
 - Worker tests cover anonymous read access, staff authorization, input validation, and concurrent count updates. Playwright exercises the built Worker with independent staff and student browser sessions and test identities.
+
+## Staff ID and password
+
+- Codex redesigned the board and staff screens and implemented staff account creation, password sign-in, expiring sessions, and a login attempt limit.
+- Worker tests cover account permissions, password verification, session revocation, login limits, and queue updates. Playwright covers the owner creating a staff ID, the staff account signing in, and a separate student session receiving changes.

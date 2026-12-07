@@ -13,7 +13,7 @@ test('Supabase sends staff changes to an independent student session', async ({b
     const staff = await staffContext.newPage();
     await student.goto(baseURL!);
     await staff.goto(new URL('/staff/', baseURL).href);
-    await staff.getByLabel('Email').fill(email!);
+    await staff.getByLabel('Staff ID').fill(email!);
     await staff.getByLabel('Password').fill(password!);
     await staff.getByRole('button', {name:'Sign in', exact:true}).click();
     const count = student.getByLabel('Queue status').locator('strong');
